@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — One Way Call Taxi</title>
+<meta name="description" content="Tell us about your ride with One Way Call Taxi. Rate your trip and share feedback — we read every message. Or call 94999 22073.">
+<meta name="theme-color" content="#00653D">
+<link rel="icon" href="assets/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/content.css">
+</head>
+<body data-nav="feedback">
+<div id="site-header"></div>
+
+<section class="section" style="padding-bottom:0">
+  <div class="wrap"><span class="eyebrow">Feedback</span>
+    <h1 class="sec-title" style="font-size:var(--step-3)">How was your ride?</h1>
+    <p class="sec-sub">Your feedback helps us serve you better. Rate your trip and tell us what went well — or what we can improve.</p>
+  </div>
+</section>
+
+<main class="section">
+  <div class="wrap">
+    <form class="fb-form" id="fbForm">
+      <div class="field">
+        <label>Your rating</label>
+        <div class="stars" id="stars" role="radiogroup" aria-label="Rating out of 5">
+          <button type="button" data-v="1" aria-label="1 star"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></button>
+          <button type="button" data-v="2" aria-label="2 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></button>
+          <button type="button" data-v="3" aria-label="3 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></button>
+          <button type="button" data-v="4" aria-label="4 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></button>
+          <button type="button" data-v="5" aria-label="5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fbName">Your name</label>
+        <div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="fbName" type="text" autocomplete="name" placeholder="Full name"></div>
+      </div>
+      <div class="field">
+        <label for="fbRoute">Trip (optional)</label>
+        <div class="ctrl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg><input id="fbRoute" type="text" placeholder="e.g. Chennai to Madurai"></div>
+      </div>
+      <div class="field">
+        <label for="fbMsg">Your feedback</label>
+        <textarea id="fbMsg" placeholder="Tell us about your experience…"></textarea>
+      </div>
+      <button class="btn btn--accent btn--lg pulse" type="submit" id="fbSubmit" style="justify-self:start">
+        Send feedback on WhatsApp
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2z"/></svg>
+      </button>
+      <p class="hint" style="text-align:left">Prefer email? Write to <a href="mailto:support@onewaycalltaxi.in">support@onewaycalltaxi.in</a></p>
+    </form>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/shell.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){(function(){
+    var rating = 0;
+    var stars = document.getElementById("stars");
+    function paint(n) { stars.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i < n); }); }
+    stars.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      rating = Number(b.dataset.v); paint(rating);
+    });
+    stars.addEventListener("mouseover", function (e) { var b = e.target.closest("button"); if (b) paint(Number(b.dataset.v)); });
+    stars.addEventListener("mouseleave", function () { paint(rating); });
+
+    document.getElementById("fbForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; };
+      var msg = "Feedback for One Way Call Taxi:\n" +
+        (rating ? "Rating: " + rating + "/5\n" : "") +
+        (g("fbName") ? "Name: " + g("fbName") + "\n" : "") +
+        (g("fbRoute") ? "Trip: " + g("fbRoute") + "\n" : "") +
+        (g("fbMsg") ? "Feedback: " + g("fbMsg") : "");
+      window.open("https://wa.me/919499922073?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    });
+  })();});</script>
+</body>
+</html>
