@@ -1,11 +1,10 @@
 # Compatibility with the client's existing site URLs (so old Google links don't 404)
-/about.php         /about.html         301
-/contact.html      /about.html         301
-/FAQ.php           /about.html         301
-/faq.php           /about.html         301
-/feedback.php      /feedback.html      301
-/cancellation.php  /cancellation.html  301
-/privacy.php       /privacy.html       301
-/terms.php         /terms.html         301
-/disclaimer.php    /disclaimer.html    301
-/index.html        /                   301
+/about.php         /about         301
+/contact.html      /about         301
+/FAQ.php           /about         301
+/faq.php           /about         301
+/feedback.php      /feedback      301
+/cancellation.php  /cancellation  301
+/privacy.php       /privacy       301
+/terms.php         /terms         301
+/disclaimer.php    /disclaimer    301

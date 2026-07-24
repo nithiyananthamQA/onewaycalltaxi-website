@@ -64,7 +64,7 @@
   if (rg && window.OCT) {
     var top = window.OCT.routes.slice(0, 8);
     rg.innerHTML = top.map(function (r, i) {
-      return '<a class="card route-card" data-reveal style="--reveal-delay:' + (i * 45) + 'ms" href="route.html?from=' +
+      return '<a class="card route-card" data-reveal style="--reveal-delay:' + (i * 45) + 'ms" href="/route?from=' +
         encodeURIComponent(r.from) + '&to=' + encodeURIComponent(r.to) + '">' +
         '<span class="r"><span class="from">' + r.from + '</span><span class="arw">→</span>' + r.to + '</span>' +
         '<span class="km">' + r.km + ' km</span></a>';
